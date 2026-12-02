@@ -55,22 +55,22 @@ const work = [
 const sections = ["About", "Experience", "Projects", "Contact"];
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Resume() {
+export default function LandingPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [active, setActive] = useState("About");
   const reduced = useReducedMotion();
-  return <MotionConfig reducedMotion="user"><main className="cv" id="top">
+  return <MotionConfig reducedMotion="user"><main className="portfolio-landing" id="top">
     <div className="paper">
       <header className="mast"><a href="#top">Fuyad Hasan Fahim</a></header>
       <motion.section className="identity" initial={{ y: reduced ? 0 : 10 }} animate={{ y: 0 }} transition={{ duration: .65, ease }}>
-        <Image className="headshot" src="/resume/portrait.png" alt="Fuyad Hasan Fahim" width={96} height={96} priority />
+        <Image className="headshot" src="/portfolio/portrait.png" alt="Fuyad Hasan Fahim" width={96} height={96} priority />
         <div><h1>Fuyad Hasan Fahim</h1><p className="role">Full-Stack Developer</p><p className="place">Bangladesh</p></div>
       </motion.section>
       <div className="intro"><p>I build web applications for the people who run a business, from payroll and client portals to AI support and payment workflows.</p>
         <div className="actions"><a className="email" href={`mailto:${email}`}><IconMail size={17} /> Email me</a><a className="work-link" href={github}>View my work on GitHub</a></div>
       </div>
-      <nav className="index" aria-label="Résumé sections">{sections.map(section => <a key={section} href={"#"+section.toLowerCase()} onClick={() => setActive(section)}>{section}
-        {active === section && <motion.span className="indicator" layoutId="cv-index" transition={{duration: .28, ease}} />}</a>)}</nav>
+      <nav className="index" aria-label="Portfolio sections">{sections.map(section => <a key={section} href={"#"+section.toLowerCase()} onClick={() => setActive(section)}>{section}
+        {active === section && <motion.span className="indicator" layoutId="portfolio-index" transition={{duration: .28, ease}} />}</a>)}</nav>
       <section className="sheet-row" id="about"><h2>About</h2><div><p>I started programming in 2023 and began working professionally in 2024. I study Political Science at National University in Bangladesh. Outside of software, I enjoy photography and videography.</p><p className="stack">Next.js · Node.js · TypeScript</p></div></section>
       <section className="sheet-row" id="experience"><h2>Experience</h2><div className="entries">
         <div><small>2024 | present</small><h3>Full-Stack Developer</h3><p>Business platforms, payment integrations and customer support tools.</p></div>
@@ -89,7 +89,7 @@ export default function Resume() {
       })}</div></section>
       <section className="sheet-row" id="contact"><h2>Contact</h2><div><p>Have a project in mind? Send me a short note.</p><a className="address" href={`mailto:${email}`}>{email}</a>
         <p className="market-title">Social profiles</p><div className="contact-socials">{socials.map(({name,url,Icon}) => <a key={name} href={url}><Icon size={18}/> {name}</a>)}</div>
-        <p className="market-title">Freelance profiles</p><div className="markets">{markets.map(({name,url,asset}) => <a key={name} href={url}>{asset ? <Image unoptimized src={"/resume/"+asset} alt="" width={20} height={20}/> : <IconBrandUpwork size={20}/>} {name}</a>)}</div>
+        <p className="market-title">Freelance profiles</p><div className="markets">{markets.map(({name,url,asset}) => <a key={name} href={url}>{asset ? <Image unoptimized src={"/portfolio/"+asset} alt="" width={20} height={20}/> : <IconBrandUpwork size={20}/>} {name}</a>)}</div>
       </div></section>
       <footer>© 2026 Fuyad Hasan Fahim <span>All rights reserved | Bangladesh</span></footer>
     </div>
